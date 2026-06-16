@@ -1,0 +1,220 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Demo2.TovarWindow"
+        Title="Окно товаров"
+        Icon="/Image/icon.ico"
+        x:CompileBindings="False">
+    <Grid
+        ShowGridLines="False">
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"></ColumnDefinition>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <Button
+            Grid.Column="0"
+            Grid.Row="0"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Left"
+            Margin="3"
+            Content="Назад"
+            Click="BackClick">
+        </Button>
+
+        <TextBlock 
+            Grid.Column="1"
+            Grid.Row="0"
+            Grid.ColumnSpan="3"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Right"
+            Margin="3"
+            Name="FioBlock">
+        </TextBlock>
+
+        <TextBox
+            Grid.Column="0"
+            Grid.Row="1"
+            Margin="3"
+            Watermark="Поиск"
+            Name="SearchBox"
+            KeyUp="SearchBoxKeyUp">
+        </TextBox>
+
+        <ComboBox
+            Grid.Column="1"
+            Grid.Row="1"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Stretch"
+            Margin="3"
+            Name="SortBox"
+            SelectionChanged="SortBox_SelectionChanged"
+            PlaceholderText="Сортировка">
+            <ComboBoxItem>Без сортировки</ComboBoxItem>
+            <ComboBoxItem>По возрастанию на складе</ComboBoxItem>
+            <ComboBoxItem>По убыванию на складе</ComboBoxItem>
+            <ComboBoxItem>По возрастанию цены</ComboBoxItem>
+            <ComboBoxItem>По убыванию цены</ComboBoxItem>
+            <ComboBoxItem>По возрастанию скидки</ComboBoxItem>
+            <ComboBoxItem>По убыванию скидки</ComboBoxItem>
+        </ComboBox>
+
+        <ComboBox
+            Grid.Column="2"
+            Grid.Row="1"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Stretch"
+            Margin="3"
+            Name="FilterBox"
+            SelectionChanged="SortBox_SelectionChanged"
+            PlaceholderText="Фильтрация">
+        </ComboBox>
+
+        <Button
+            Grid.Row="3"
+            Grid.Column="0"
+            Margin="3"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Left"
+            Content="Добавить товар"
+            Click="AddClick"
+            Name="AddButton">
+        </Button>
+
+        <ListBox
+            Grid.Column="0"
+            Grid.ColumnSpan="4"
+            Grid.Row="2"
+            Margin="3"
+            Name="TovarListBox"
+            SelectionChanged="TovarListBoxSelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border>
+                        <Grid
+                            RowDefinitions="*,*,*,*,*,*,*"
+                            ColumnDefinitions="*,*,*,*,*"
+                            Background="{Binding GetColor}">
+
+                            <Image
+                                Grid.Column="0"
+                                Grid.Row="0"
+                                Grid.RowSpan="7"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Center"
+                                Source="{Binding GetImage}">
+                            </Image>
+
+                            <TextBlock
+                                Grid.Column="1"
+                                Grid.ColumnSpan="3"
+                                Grid.Row="0"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Left">
+                                <Run Text="{Binding Category.Categoryname}"></Run>
+                                <Run Text="|"></Run>
+                                <Run Text="{Binding Tovarname}"></Run>
+                            </TextBlock>
+
+                            <TextBlock
+                                Grid.Column="1"
+                                Grid.ColumnSpan="3"
+                                Grid.Row="1"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Left">
+                                <Run Text="Описание товара:"></Run>
+                                <Run Text="{Binding Discription}"></Run>
+                            </TextBlock>
+
+                            <TextBlock
+                                Grid.Column="1"
+                                Grid.ColumnSpan="3"
+                                Grid.Row="2"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Left">
+                                <Run Text="Производитель:"></Run>
+                                <Run Text="{Binding Manufacturer.Manufacturername}"></Run>
+                            </TextBlock>
+
+                            <TextBlock
+                                Grid.Column="1"
+                                Grid.ColumnSpan="3"
+                                Grid.Row="3"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Left">
+                                <Run Text="Поставщик:"></Run>
+                                <Run Text="{Binding Supplier.Suppliername}"></Run>
+                            </TextBlock>
+
+                            <TextBlock
+                                Grid.Column="1"
+                                Grid.Row="4"
+                                Grid.ColumnSpan="2"
+                                IsVisible="{Binding NotTrOrFl}">
+                                <Run Text="Цена: " />
+                                <Run Text="{Binding Price}" />
+                            </TextBlock>
+
+                            <TextBlock
+                                Grid.Column="1"
+                                Grid.Row="4"
+                                Grid.ColumnSpan="2"
+                                IsVisible="{Binding TrOrFl}">
+                                <Run Text="Цена: " />
+                                <Run Text="{Binding Price}"
+                                     Foreground="Red"
+                                     TextDecorations="Strikethrough"/>
+                                <Run Text=" => " />
+                                <Run Text="{Binding RealPrice}"/>
+                            </TextBlock>
+
+                            <TextBlock
+                                Grid.Column="1"
+                                Grid.ColumnSpan="3"
+                                Grid.Row="5"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Left">
+                                <Run Text="Единица измерения:"></Run>
+                                <Run Text="{Binding Edinica}"></Run>
+                            </TextBlock>
+
+                            <TextBlock
+                                Grid.Column="1"
+                                Grid.ColumnSpan="3"
+                                Grid.Row="6"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Left">
+                                <Run Text="Количество на складе:"></Run>
+                                <Run Text="{Binding Countinstock}"></Run>
+                            </TextBlock>
+
+                            <TextBlock
+                                Grid.Column="4"
+                                Grid.Row="3"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Left">
+                                <Run Text="Скидка:"></Run>
+                                <Run Text="{Binding Discount}"></Run>
+                                <Run Text="%"></Run>
+                            </TextBlock>
+                            
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+    </Grid>
+</Window>

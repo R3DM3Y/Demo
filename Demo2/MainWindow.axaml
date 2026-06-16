@@ -1,0 +1,76 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Demo2.MainWindow"
+        Title="Окно авторизации"
+        Icon="/Image/icon.ico">
+    
+    <Grid
+        ColumnDefinitions="*,*,*,*,*"
+        RowDefinitions="*,*,*,*,*"
+        ShowGridLines="False">
+    
+
+        <Image
+            Grid.Column="1"
+            Grid.Row="1"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Center"
+            Name="MainImage">
+        </Image>
+
+        <TextBlock
+            Text="Добро пожаловать"
+            Grid.Column="2"
+            Grid.Row="1"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Center"
+            FontSize="32">
+        </TextBlock>
+
+        <TextBox
+            Grid.Column="2"
+            Grid.Row="2"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Stretch"
+            Name="LoginBox"
+            Watermark="Логин"
+            Margin="3">
+        </TextBox>
+
+        <TextBox
+            Grid.Column="2"
+            Grid.Row="3"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Stretch"
+            Name="PasswordBox"
+            Watermark="Пароль"
+            PasswordChar="*"
+            Margin="3">
+        </TextBox>
+
+        <Button
+            Grid.Column="1"
+            Grid.ColumnSpan="2"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Center"
+            Grid.Row="4"
+            Content="Войти"
+            Click="EnterClick">
+        </Button>
+
+        <Button
+            Grid.Column="2"
+            Grid.ColumnSpan="2"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Center"
+            Grid.Row="4"
+            Content="Войти как гость"
+            Click="GuestClick">
+        </Button>
+
+    </Grid>
+
+</Window>
